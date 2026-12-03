@@ -1,5 +1,7 @@
 """Navegación y verificación del catálogo de productos."""
 
+import pytest
+
 
 def test_titulo_de_inventario_es_correcto(inventario):
     """La pestaña dice Swag Labs y la sección, Products."""
@@ -28,3 +30,33 @@ def test_primer_producto_tiene_nombre_y_precio(inventario):
         f"El precio del primer producto no empieza con $: {primero['precio']!r}"
     )
     print(f"Primer producto: {primero['nombre']} | Precio: {primero['precio']}")
+
+
+@pytest.mark.parametrize(
+    "orden, descendente",
+    [
+        pytest.param("lohi", False, id="precio_menor_a_mayor"),
+        pytest.param("hilo", True, id="precio_mayor_a_menor"),
+    ],
+)
+def test_ordenar_por_precio(inventario, orden, descendente):
+    """El filtro ordena los productos por precio."""
+    inventario.ordenar_por(orden)
+    precios = inventario.precios()
+
+    assert precios == sorted(precios, reverse=descendente), f"Orden incorrecto: {precios}"
+
+
+@pytest.mark.parametrize(
+    "orden, descendente",
+    [
+        pytest.param("az", False, id="nombre_a_z"),
+        pytest.param("za", True, id="nombre_z_a"),
+    ],
+)
+def test_ordenar_por_nombre(inventario, orden, descendente):
+    """El filtro ordena los productos por nombre."""
+    inventario.ordenar_por(orden)
+    nombres = inventario.nombres()
+
+    assert nombres == sorted(nombres, reverse=descendente), f"Orden incorrecto: {nombres}"

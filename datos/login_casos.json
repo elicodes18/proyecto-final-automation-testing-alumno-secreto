@@ -1,0 +1,38 @@
+{
+  "validos": [
+    {"id": "standard_user", "usuario": "standard_user", "contrasena": "secret_sauce"},
+    {"id": "performance_glitch_user", "usuario": "performance_glitch_user", "contrasena": "secret_sauce"}
+  ],
+  "invalidos": [
+    {
+      "id": "usuario_bloqueado",
+      "usuario": "locked_out_user",
+      "contrasena": "secret_sauce",
+      "error_esperado": "Epic sadface: Sorry, this user has been locked out."
+    },
+    {
+      "id": "contrasena_incorrecta",
+      "usuario": "standard_user",
+      "contrasena": "clave_equivocada",
+      "error_esperado": "Epic sadface: Username and password do not match any user in this service"
+    },
+    {
+      "id": "usuario_inexistente",
+      "usuario": "usuario_que_no_existe",
+      "contrasena": "secret_sauce",
+      "error_esperado": "Epic sadface: Username and password do not match any user in this service"
+    },
+    {
+      "id": "usuario_vacio",
+      "usuario": "",
+      "contrasena": "secret_sauce",
+      "error_esperado": "Epic sadface: Username is required"
+    },
+    {
+      "id": "contrasena_vacia",
+      "usuario": "standard_user",
+      "contrasena": "",
+      "error_esperado": "Epic sadface: Password is required"
+    }
+  ]
+}

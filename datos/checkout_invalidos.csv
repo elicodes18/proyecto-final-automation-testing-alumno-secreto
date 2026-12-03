@@ -1,0 +1,4 @@
+id,nombre,apellido,codigo_postal,error_esperado
+sin_nombre,,Perez,C1405,Error: First Name is required
+sin_apellido,Ana,,C1405,Error: Last Name is required
+sin_codigo_postal,Ana,Perez,,Error: Postal Code is required
