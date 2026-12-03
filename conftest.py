@@ -1,15 +1,17 @@
-"""Cada prueba abre su navegador y lo cierra al terminar.
+"""Fixtures compartidas.
 
-Si la prueba falla, la captura queda en reports/capturas/.
+Cada prueba de UI abre su propio navegador y lo cierra al terminar, así
+la falla de una no afecta a las demás. Si la prueba falla, la captura
+queda en reports/capturas/.
 """
 
 from pathlib import Path
 
 import pytest
 
+from pages.login_page import LoginPage
 from utils.configuracion import cargar_credenciales
 from utils.navegador import crear_driver
-from utils.saucedemo import abrir_login, iniciar_sesion
 
 RAIZ_PROYECTO = Path(__file__).resolve().parent
 CARPETA_CAPTURAS = RAIZ_PROYECTO / "reports" / "capturas"
@@ -28,11 +30,15 @@ def driver():
 
 
 @pytest.fixture
-def driver_logueado(driver, credenciales):
-    """Deja la sesión en el inventario. El login no lo usa: tiene que probar el ingreso."""
-    abrir_login(driver, credenciales["url_base"])
-    iniciar_sesion(driver, credenciales["usuario"], credenciales["contrasena"])
-    return driver
+def login_page(driver, credenciales):
+    """Página de login abierta y lista para usar."""
+    return LoginPage(driver, credenciales["url_base"]).abrir()
+
+
+@pytest.fixture
+def inventario(login_page, credenciales):
+    """Sesión iniciada con standard_user: devuelve la página de inventario."""
+    return login_page.iniciar_sesion(credenciales["usuario"], credenciales["contrasena"])
 
 
 @pytest.hookimpl(hookwrapper=True)

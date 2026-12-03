@@ -1,1 +1,1 @@
-"""Casos de la pre-entrega. Cada archivo se puede ejecutar por separado."""
+"""Pruebas del framework: UI (tests/ui) y API (tests/api)."""

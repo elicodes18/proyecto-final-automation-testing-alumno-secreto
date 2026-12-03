@@ -1,6 +1,6 @@
-"""Arma el navegador y las esperas explícitas.
+"""Crea el navegador para las pruebas de UI.
 
-La consigna pide WebDriverWait. No se usa time.sleep.
+Las esperas explícitas (WebDriverWait) están en pages/base_page.py.
 """
 
 import os
@@ -10,10 +10,6 @@ from pathlib import Path
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as OpcionesChrome
 from selenium.webdriver.firefox.options import Options as OpcionesFirefox
-from selenium.webdriver.support import expected_conditions as condiciones
-from selenium.webdriver.support.ui import WebDriverWait
-
-TIEMPO_ESPERA_SEGUNDOS = 15
 
 RUTA_CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 RUTA_BRAVE = Path("/Applications/Brave Browser.app/Contents/MacOS/Brave Browser")
@@ -53,32 +49,6 @@ def crear_driver():
         return _crear_firefox(mostrar)
     raise RuntimeError(
         "No hay Chrome, Brave ni Firefox. Instalá uno para ejecutar las pruebas."
-    )
-
-
-def esperar_visible(driver, localizador, timeout=TIEMPO_ESPERA_SEGUNDOS):
-    """Espera hasta que el elemento esté visible en la página."""
-    return WebDriverWait(driver, timeout).until(
-        condiciones.visibility_of_element_located(localizador)
-    )
-
-
-def esperar_clickeable(driver, localizador, timeout=TIEMPO_ESPERA_SEGUNDOS):
-    """Espera hasta que el elemento se pueda clickear."""
-    return WebDriverWait(driver, timeout).until(
-        condiciones.element_to_be_clickable(localizador)
-    )
-
-
-def esperar_url_contiene(driver, texto, timeout=TIEMPO_ESPERA_SEGUNDOS):
-    """Espera hasta que la URL actual contenga el texto indicado."""
-    return WebDriverWait(driver, timeout).until(condiciones.url_contains(texto))
-
-
-def esperar_texto(driver, localizador, texto, timeout=TIEMPO_ESPERA_SEGUNDOS):
-    """Espera hasta que el elemento contenga el texto indicado."""
-    return WebDriverWait(driver, timeout).until(
-        condiciones.text_to_be_present_in_element(localizador, texto)
     )
 
 
