@@ -61,3 +61,14 @@ def pytest_runtest_makereport(item, call):
         print(f"No se pudo guardar la captura: {error}")
         return
     print(f"Captura del fallo: {destino.relative_to(RAIZ_PROYECTO)}")
+
+
+def pytest_collection_modifyitems(items):
+    """Marca cada prueba como ui o api según su carpeta.
+
+    Así se puede ejecutar un solo grupo: pytest -m api  /  pytest -m ui
+    """
+    for item in items:
+        carpeta = item.path.parent.name
+        if carpeta in ("ui", "api"):
+            item.add_marker(carpeta)
