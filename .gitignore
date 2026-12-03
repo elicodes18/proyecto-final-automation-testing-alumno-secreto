@@ -7,12 +7,11 @@ __pycache__/
 # Copia local de la consigna. No entra en la entrega.
 instrucciones.pdf
 
-# El reporte versionado es reports/reporte.html.
-# Si se ejecuta el comando de la consigna, este archivo se regenera en la raíz.
+# El reporte versionado es reports/reporte.html (de la última ejecución).
 /reporte.html
 /assets/
 
-# Capturas y logs de una ejecución. La captura de un fallo queda en
-# reports/capturas/ para mirarla en la máquina.
+# Log y capturas de cada ejecución: quedan en la máquina y, en GitHub
+# Actions, dentro del artefacto de la ejecución.
 reports/capturas/*.png
 reports/*.log
