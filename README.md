@@ -178,6 +178,6 @@ Cada push ejecuta todas las pruebas (pestaña **Actions** del repositorio). Al f
 
 Hola, como estas? Hace más de diez años que evito publicar datos personales en GitHub, y prefiero no empezar ahora. 
 
-Por eso este proyecto final figura a nombre de **Alumno Secreto** (`alumno.secreto@anon.local`), con un correo que no es personal.
+Por eso este proyecto final figura a nombre de **Alumno Secreto**, con un correo que no es personal.
 
 Lo que había que aclarar ya está en las notas de AV: el profesor las vio. todo bien, saluditos
