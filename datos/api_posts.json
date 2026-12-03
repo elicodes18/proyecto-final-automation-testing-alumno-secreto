@@ -1,0 +1,10 @@
+{
+  "url_base": "https://jsonplaceholder.typicode.com",
+  "posts_nuevos": [
+    {"id": "post_simple", "title": "Prueba de automatización", "body": "Creado desde Pytest con Requests", "userId": 1},
+    {"id": "post_con_acentos", "title": "Ñandú y acentos: á é í ó ú", "body": "Verifica que el texto UTF-8 vuelva igual", "userId": 5},
+    {"id": "post_otro_usuario", "title": "Otro usuario", "body": "Post del usuario 10", "userId": 10}
+  ],
+  "campos_post": {"userId": "int", "id": "int", "title": "str", "body": "str"},
+  "campos_usuario": ["id", "name", "username", "email", "address", "phone", "website", "company"]
+}
