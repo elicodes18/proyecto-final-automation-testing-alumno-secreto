@@ -1,0 +1,4 @@
+id,nombre,apellido,codigo_postal,productos
+un_producto,Ana,Gomez,C1405,Sauce Labs Backpack
+dos_productos,Juan,Perez,B1636,Sauce Labs Bike Light|Sauce Labs Bolt T-Shirt
+tres_productos,Lucia,Fernandez,X5000,Sauce Labs Onesie|Sauce Labs Fleece Jacket|Test.allTheThings() T-Shirt (Red)
