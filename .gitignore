@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# Copia local de la consigna. No entra en la entrega.
+instrucciones.pdf
+
+# El reporte versionado es reports/reporte.html.
+# Si se ejecuta el comando de la consigna, este archivo se regenera en la raíz.
+/reporte.html
+/assets/
+
+# Capturas y logs de una ejecución. La captura de un fallo queda en
+# reports/capturas/ para mirarla en la máquina.
+reports/capturas/*.png
+reports/*.log
