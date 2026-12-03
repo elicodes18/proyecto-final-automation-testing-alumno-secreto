@@ -1,0 +1,42 @@
+# Ejecuta todas las pruebas (UI y API) en cada push y en cada pull request.
+# El reporte HTML, el log y las capturas quedan como artefacto de la ejecución.
+name: Pruebas automatizadas
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar las pruebas
+        env:
+          NAVEGADOR: chrome  # Chrome ya viene instalado en ubuntu-latest
+        run: pytest
+
+      - name: Guardar reporte, log y capturas
+        if: always()  # también cuando alguna prueba falla
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-pruebas-${{ github.run_number }}
+          path: |
+            reports/reporte.html
+            reports/ejecucion.log
+            reports/capturas/
+          retention-days: 30
